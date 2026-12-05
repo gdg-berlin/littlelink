@@ -1,9 +1,6 @@
 name: "Contrast Check"
 on:
-  pull_request:
-    paths:
-      - 'css/brands.css'
-  workflow_dispatch:  # Manual trigger for testing
+  workflow_dispatch:  # Manual trigger only; css/brands.css is synced from upstream
 
 jobs:
   contrast-check:
