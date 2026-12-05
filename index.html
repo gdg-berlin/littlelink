@@ -7,13 +7,13 @@
   - theme-dark: Forces dark theme
 -->
 
-<html class="theme-auto" lang="en"> <!-- Update`class="theme-auto" with your preference -->
+<html class="theme-auto" lang="en"> <!-- Update `class="theme-auto"` with your preference -->
 
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Page Title - Change this to your name/brand (50-60 characters recommended) -->
+    <!-- Page Title -->
     <title>GDG Berlin</title>
     <link rel="icon" type="image/avif" sizes="16x16" href="images/favicon-16x16.avif">
     <link rel="icon" type="image/avif" sizes="32x32" href="images/favicon-32x32.avif">
@@ -24,33 +24,38 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
 
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-    <!-- Meta Description - Write a description (150-160 characters recommended) -->
+    <!-- Meta Description -->
     <meta name="description" content="Google Developer Group Berlin">
 
-    <!-- Keywords -->
-    <meta name="keywords" content="your name, industry, and specialties">
-
-    <!-- Canonical URL - Helps prevent duplicate content issues -->
-    <meta rel="canonical" href="https://gdg-berlin.com">
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://gdg-berlin.com">
 
     <!-- Author Information -->
-    <meta name="author" content="Your Name">
-
     <meta name="author" content="GDG Berlin">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/reset.min.css">
-    <link rel="stylesheet" href="css/style.min.css">
-    <link rel="stylesheet" href="css/brands.min.css">
+    <!-- Browser UI Color - Matches the default light/dark theme backgrounds -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 
-    <!-- LittleLink Extended Stylesheet (Optional) -->
-    <!-- <link rel="stylesheet" href="css/brands-extended.css"> -->
-    <!-- Learn more at https://github.com/sethcottle/littlelink-extended.
-         Remove comments if you've added LittleLink Extended dependencies -->
+    <!-- Social Sharing (Open Graph & Twitter) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GDG Berlin">
+    <meta property="og:description" content="Google Developer Group Berlin">
+    <meta property="og:url" content="https://gdg-berlin.com">
+    <meta property="og:image" content="https://gdg-berlin.com/images/gdgberlin-384x384.png">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Font Preloads - Lets the browser fetch fonts in parallel with the stylesheets -->
+    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/bundle.min.css">
 
   </head>
 
@@ -58,64 +63,60 @@
 
     <div class="container">
         <div class="column">
+          <main>
 
-            <!--
-              By default, the Avatar is rounded. Use the following:
-              - avatar--rounded: Automatically rounds the image
-              - avatar--soft: Slightly rounds the image
-              - avatar--none: Removes any rounding
+            <picture>
+              <source type="image/webp" srcset="images/gdgberlin-128x128.webp 1x, images/gdgberlin-256x256.webp 2x, images/gdgberlin-384x384.webp 3x">
+              <img class="avatar avatar--rounded" src="images/gdgberlin-128x128.png" srcset="images/gdgberlin-256x256.png 2x, images/gdgberlin-384x384.png 3x" alt="GDG Berlin Icon" width="128" height="128" fetchpriority="high">
+            </picture>
 
-              Be sure to replace the src with your own image path and update the alt text
-            -->
-            <img class="avatar avatar--rounded" src="images/gdgberlin-128x128.png" srcset="images/gdgberlin-256x256.png 2x, images/gdgberlin-384x384.png 3x" alt="GDG Berlin Icon">
-
-            <!-- Replace with your name or brand -->
             <h1>GDG Berlin</h1>
 
             <!-- All your buttons go here -->
-            <div class="button-stack" role="navigation">
+            <nav class="button-stack" aria-label="Links">
 
                 <!-- DevFest Berlin photos -->
-                <a class="button button-devfest" href="https://photos.app.goo.gl/VzgD7y3RinLDkegF7" target="_blank" rel="noopener" role="button">DevFest Berlin 2025: Photos</a>
+                <a class="button button-devfest" href="https://photos.app.goo.gl/VzgD7y3RinLDkegF7" target="_blank" rel="noopener">DevFest Berlin 2025: Photos</a>
 
                 <!-- Bevy -->
-                <a class="button button-gdg" href="https://gdg.community.dev/gdg-berlin/" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/gdg.svg" alt="Website Icon">Next event</a>
+                <a class="button button-gdg" href="https://gdg.community.dev/gdg-berlin/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/gdg.svg" alt="GDG Icon" width="20" height="20">Next event</a>
 
                 <!-- Code of Conduct -->
-                <a class="button button-coc" href="https://berlincodeofconduct.org/" target="_blank" rel="noopener" role="button">Berlin Code of Conduct</a>
+                <a class="button button-coc" href="https://berlincodeofconduct.org/" target="_blank" rel="noopener">Berlin Code of Conduct</a>
 
                 <!-- CfP -->
-                <a class="button button-cfp" href="https://docs.google.com/forms/d/e/1FAIpQLSe2ds_mg0TVPz3qVwLg9irlyhJU8WusR71n1hHDgOUe6_zZfg/viewform" target="_blank" rel="noopener" role="button">Submit your talk</a>
+                <a class="button button-cfp" href="https://docs.google.com/forms/d/e/1FAIpQLSe2ds_mg0TVPz3qVwLg9irlyhJU8WusR71n1hHDgOUe6_zZfg/viewform" target="_blank" rel="noopener">Submit your talk</a>
 
                 <!-- Meetup -->
-                <a class="button button-meetup-alt" href="https://www.meetup.com/gdg-berlin/" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/meetup-alt.svg" alt="Meetup Logo">Meetup</a><br>
+                <a class="button button-meetup-alt" href="https://www.meetup.com/gdg-berlin/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/meetup-alt.svg" alt="Meetup Logo" width="20" height="20">Meetup</a>
 
                 <!-- Luma -->
-                <a class="button button-luma" href="https://luma.com/user/GDG_Berlin" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/luma.svg" alt="Luma">Luma</a>
+                <a class="button button-luma" href="https://luma.com/user/GDG_Berlin" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/luma.svg" alt="Luma Logo" width="20" height="20">Luma</a>
 
                 <!-- LinkedIn -->
-                <a class="button button-linked" href="https://www.linkedin.com/company/gdgberlin/" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/linkedin.svg" alt="LinkedIn Logo">LinkedIn</a>
+                <a class="button button-linked" href="https://www.linkedin.com/company/gdgberlin/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/linkedin.svg" alt="LinkedIn Logo" width="20" height="20">LinkedIn</a>
 
                 <!-- Bluesky -->
-                <a class="button button-bluesky" href="https://bsky.app/profile/gdg-berlin.com" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/bluesky.svg" alt="Bluesky Logo">Bluesky</a>
+                <a class="button button-bluesky" href="https://bsky.app/profile/gdg-berlin.com" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/bluesky.svg" alt="Bluesky Logo" width="20" height="20">Bluesky</a>
 
                 <!-- X -->
-                <a class="button button-twitter" href="https://twitter.com/GDGBerlin" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/x.svg" alt="X Logo">Twitter</a>
+                <a class="button button-twitter" href="https://twitter.com/GDGBerlin" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/x.svg" alt="X Logo" width="20" height="20">Twitter</a>
 
                 <!-- Threads -->
-                <a class="button button-threads" href="https://www.threads.net/@gdgberlin" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/threads.svg" alt="Threads Logo">Threads</a>
+                <a class="button button-threads" href="https://www.threads.net/@gdgberlin" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/threads.svg" alt="Threads Logo" width="20" height="20">Threads</a>
 
                 <!-- YouTube -->
-                <a class="button button-yt" href="https://www.youtube.com/@gdgberlin" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/youtube.svg" alt="YouTube Logo">Re-watch events</a>
+                <a class="button button-yt" href="https://www.youtube.com/@gdgberlin" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/youtube.svg" alt="YouTube Logo" width="20" height="20">Re-watch events</a>
 
                 <!-- Email -->
-                <a class="button button-default" href="mailto:gdg-berlin@googlegroups.com" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="Email Icon">Email Us</a>
+                <a class="button button-default" href="mailto:gdg-berlin@googlegroups.com" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="Email Icon" width="20" height="20">Email Us</a>
 
-      </div>
+            </nav>
+          </main>
 
       <!-- Feel free to add your own footer information, including updating `privacy.html` to reflect how your LittleLink fork is set up -->
       <footer>
-          <p>Powered by <a href="https://littlelink.io" target="_blank" rel="noopener" role="button">LittleLink</a> & <a href="https://simpleicons.org" target="_blank" rel="noopener" role="button">Simple Icons</a>.</p>
+          <p>Powered by <a href="https://littlelink.io" target="_blank" rel="noopener">LittleLink</a> &amp; <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a>.</p>
       </footer>
 
     </div>

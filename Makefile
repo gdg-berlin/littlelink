@@ -1,40 +1,40 @@
 # --- Configuration Variables ---
-CSS_FILES = style brands reset
+CSS_FILES = reset style brands custom
 CSS_DIR = css
-CONTENT_FILES = *.html
+CONTENT_FILES = index.html
+BUNDLE_OUT = $(CSS_DIR)/bundle.min.css
 
-# --- New Targets ---
+PURGECSS := $(shell command -v purgecss 2>/dev/null || echo "npx --yes purgecss")
+CLEANCSS := $(shell command -v cleancss 2>/dev/null || echo "npx --yes clean-css-cli")
 
-# Default target: runs installation, then optimization
-all: install-deps optimize-css
+# --- Targets ---
 
-# Target to install dependencies
+# Default target: runs optimization
+all: optimize-css
+
+# Optional target to install global npm dependencies
 install-deps:
 	@echo "Installing global npm dependencies (purgecss and clean-css-cli)..."
 	@npm install -g purgecss clean-css-cli
 
-# Main optimization target: runs purging, minification, and cleanup
+# Main optimization target: concatenates, purges, minifies, and cleans up
 optimize-css: purge minify clean
 
-# Step 1: Purge unused CSS for all files
+# Step 1: Concatenate in cascade order and purge unused CSS
 purge:
 	@echo "Starting CSS Purge..."
-	@for file in $(CSS_FILES); do \
-		echo "-> Purging $$file..."; \
-		purgecss --css $(CSS_DIR)/$$file.css --content $(CONTENT_FILES) --output $(CSS_DIR)/$$file.purged.css; \
-	done
+	@cat $(addprefix $(CSS_DIR)/,$(addsuffix .css,$(CSS_FILES))) > $(CSS_DIR)/bundle.raw.css
+	@$(PURGECSS) --css $(CSS_DIR)/bundle.raw.css --content $(CONTENT_FILES) --output $(CSS_DIR)/bundle.purged.css
 
-# Step 2: Minify the purged CSS for all files
+# Step 2: Minify and deduplicate into a single bundle
 minify:
 	@echo "Starting CSS Minification..."
-	@for file in $(CSS_FILES); do \
-		echo "-> Minifying $$file..."; \
-		cleancss -o $(CSS_DIR)/$$file.min.css $(CSS_DIR)/$$file.purged.css; \
-	done
+	@$(CLEANCSS) -O2 -o $(BUNDLE_OUT) $(CSS_DIR)/bundle.purged.css
+	@printf '\n' >> $(BUNDLE_OUT)
 
 # Step 3: Cleanup intermediate files
 clean:
 	@echo "Cleaning up intermediate files..."
-	@rm -f $(CSS_DIR)/*.purged.css
+	@rm -f $(CSS_DIR)/bundle.raw.css $(CSS_DIR)/bundle.purged.css
 
 .PHONY: all install-deps optimize-css purge minify clean
