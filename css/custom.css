@@ -1,0 +1,52 @@
+/* GDG Berlin Custom Button Styles
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+/* Bluesky border override for dark mode visibility */
+.button-bluesky {
+	--button-border:1px solid #FFFFFF;
+}
+
+/* Code of Conduct */
+.button.button-coc {
+	--button-text:#ffffff;
+	--button-background:#000000;
+	--button-border:1px solid #FFFFFF;
+}
+
+/* GDG */
+.button.button-gdg {
+	--button-text:#ffffff;
+	background-image:linear-gradient(50deg,#a30eff,#01ddff);
+	--button-border:1px solid #FFFFFF;
+}
+
+/* Call for Paper */
+.button.button-cfp {
+	--button-text:#ffffff;
+	--button-background:#1AB394;
+}
+
+/* DevFest */
+.button.button-devfest {
+	--button-text:#ffffff;
+	--button-background:#1bb395;
+}
+
+/* LinkedIn border override for dark mode visibility */
+.button-linked {
+	--button-border:1px solid #FFFFFF;
+}
+
+/* Luma */
+.button-luma {
+	--button-text:#ffffff;
+	--button-background:#000000;
+	--button-border:1px solid #FFFFFF;
+}
+
+/* Twitter */
+.button.button-twitter {
+	--button-text:#ffffff;
+	--button-background:#1D9BF0;
+	--button-border:1px solid #FFFFFF;
+}
